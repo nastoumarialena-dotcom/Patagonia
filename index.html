@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Patagonia & Andes | Ταξιδιωτικός Βοηθός (19 Δεκ – 2 Ιαν)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            glacier: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              900: '#134e4a',
+            },
+            slatepeak: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            },
+            terracotta: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              500: '#ea580c',
+              600: '#c2410c',
+              700: '#9a3412',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .glass-header {
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .bottom-nav-glass {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+    .safe-pb {
+      padding-bottom: calc(5.2rem + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 768px) {
+      .safe-pb { padding-bottom: 2.5rem; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-glacier-500 selection:text-white">
+
+  <!-- TOP HEADER -->
+  <header class="glass-header text-white sticky top-0 z-40 border-b border-slate-800 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-glacier-500 to-cyan-700 flex items-center justify-center shadow-lg shadow-glacier-900/40 shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 19l6-11 4 6 3-4 5 9H3z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">Patagonia &amp; Andes</h1>
+          <p class="text-[11px] sm:text-xs text-slate-300 flex items-center gap-1.5 truncate">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-glacier-500"></span>
+            Αργεντινή &amp; Χιλή • 19 Δεκ – 2 Ιαν
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="header-countdown" class="text-right bg-slate-800/90 border border-slate-700/80 px-2.5 py-1.5 rounded-xl">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Επόμενο Βήμα</div>
+          <div id="countdown-text" class="text-xs font-bold text-glacier-100 font-mono">19 Δεκ • 00:40</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESKTOP NAVIGATION -->
+    <nav class="hidden md:block border-t border-slate-800/80 bg-slate-900/60">
+      <div id="desktop-nav" class="max-w-5xl mx-auto px-4 flex items-center gap-1 py-1.5 overflow-x-auto no-scrollbar"></div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="app-content" class="max-w-5xl mx-auto px-3.5 sm:px-5 pt-4 safe-pb"></main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bottom-nav-glass border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]" style="padding-bottom: env(safe-area-inset-bottom);">
+    <div id="mobile-nav" class="grid grid-cols-7 items-center h-16 px-0.5"></div>
+  </nav>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden"></div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200">
+    <div id="toast-msg" class="bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-xl border border-slate-700 flex items-center gap-2"></div>
+  </div>
+
+<script>
+const STORAGE_KEYS = {
+  SCHEDULE: 'patagonia_2026_schedule_v1',
+  PACKING: 'patagonia_2026_packing_v1',
+  RATES: 'patagonia_2026_rates_v1',
+  ACTIVE_TAB: 'patagonia_2026_active_tab_v1'
+};
+
+const ICONS = {
+  calendar: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+  backpack: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 10a4 4 0 014-4h8a4 4 0 014 4v10a2 2 0 01-2 2H6a2 2 0 01-2-2V10z"/><path d="M9 6V4a2 2 0 012-2h2a2 2 0 012 2v2M8 14h8M10 14v4"/></svg>`,
+  currency: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0013 8h-2a2 2 0 000 4h2a2 2 0 010 4h-2a2 2 0 01-1.8-1M12 6v2m0 8v2"/></svg>`,
+  shield: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4m0 4h.01"/></svg>`,
+  weather: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+  mountain: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3l4 8 5-5 5 15H2L8 3z"/></svg>`,
+  utensils: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2M7 2v20M21 15V2a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>`,
+  plane: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
+  bus: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 00-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>`,
+  pin: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  edit: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+  bell: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>`,
+  plus: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>`,
+  trash: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>`,
+  phone: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>`,
+  copy: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`,
+  external: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>`,
+  check: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`,
+  car: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 16H9m10 0h3v-3.15a1 1 0 00-.84-.99L16 11l-2.7-3.6a1 1 0 00-.8-.4H5.24a2 2 0 00-1.8 1.1l-.8 1.63A6 6 0 002 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>`,
+  refresh: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>`
+};
+
+const TABS = [
+  { id: 'schedule', label: 'Πρόγραμμα', shortLabel: 'Πρόγρ.', icon: 'calendar' },
+  { id: 'packing', label: 'Βαλίτσα', shortLabel: 'Βαλίτσα', icon: 'backpack' },
+  { id: 'currency', label: 'Νόμισμα', shortLabel: 'Ισοτιμία', icon: 'currency' },
+  { id: 'safety', label: 'Ασφάλεια', shortLabel: 'SOS', icon: 'shield' },
+  { id: 'weather', label: 'Καιρός', shortLabel: 'Καιρός', icon: 'weather' },
+  { id: 'hiking', label: 'Πεζοπορία', shortLabel: 'Trekking', icon: 'mountain' },
+  { id: 'food', label: 'Φαγητό & Χάρτες', shortLabel: 'Φαγητό', icon: 'utensils' }
+];
+
+const DEFAULT_SCHEDULE = [
+  {
+    id: 'ev-1',
+    type: 'flight',
+    date: '2026-12-19',
+    endDate: '',
+    time: '00:40',
+    title: 'Πτήση Αθήνα (ATH) → Μπουένος Άιρες (EZE)',
+    location: 'Ελ. Βενιζέλος (ATH) → Ezeiza (EZE)',
+    terminal: 'Διεθνής Αεροσταθμός / Terminal A (EZE)',
+    bookingRef: 'Προσθήκη PNR',
+    notes: 'Υπερατλαντική πτήση. Να είστε στο αεροδρόμιο τουλάχιστον 2.5–3 ώρες νωρίτερα. Μεταφορά στο ξενοδοχείο με Uber/Cabify ή Tienda León.',
+    completed: false
+  },
+  {
+    id: 'ev-2',
+    type: 'stay',
+    date: '2026-12-19',
+    endDate: '2026-12-21',
+    time: '14:00',
+    title: 'Μπουένος Άιρες, Αργεντινή (Εξερεύνηση Πόλης)',
+    location: 'Palermo / Recoleta / San Telmo / La Boca',
+    terminal: 'Κέντρο Μπουένος Άιρες',
+    bookingRef: 'Προσθήκη Ξενοδοχείου',
+    notes: 'Αγορά κάρτας SUBE ή χρήση ανέπαφης κάρτας, Teatro Colón, El Ateneo Grand Splendid, βόλτα στο Palermo Soho & βραδινό Asado.',
+    completed: false
+  },
+  {
+    id: 'ev-3',
+    type: 'flight',
+    date: '2026-12-22',
+    endDate: '',
+    time: '04:45',
+    title: 'Πτήση Μπουένος Άιρες → El Calafate (FTE)',
+    location: 'AEP / EZE → Comandante Armando Tola (FTE)',
+    terminal: 'Επιβεβαιώστε αν αναχωρεί από AEP (Aeroparque) ή EZE!',
+    bookingRef: 'Προσθήκη PNR',
+    notes: 'Πολύ πρωινή αναχώρηση! Κλείστε ταξί/Uber από το προηγούμενο βράδυ. Στο FTE υπάρχει μεταφορά κατευθείαν στον σταθμό λεωφορείων.',
+    completed: false
+  },
+  {
+    id: 'ev-4',
+    type: 'bus',
+    date: '2026-12-22',
+    endDate: '',
+    time: '10:30',
+    title: 'Λεωφορείο El Calafate → El Chaltén',
+    location: 'Terminal de Ómnibus El Calafate (ή FTE Airport) → El Chaltén',
+    terminal: 'Πλατφόρμα αναχώρησης',
+    bookingRef: 'Προσθήκη Εισιτηρίου',
+    notes: 'Διαδρομή ~3 ωρών κατά μήκος της θρυλικής Ruta 40. Καθίστε αριστερά για θέα στη λίμνη Argentino & το Fitz Roy. Στάση στην είσοδο για ενημέρωση πάρκου.',
+    completed: false
+  },
+  {
+    id: 'ev-5',
+    type: 'activity',
+    date: '2026-12-22',
+    endDate: '2026-12-25',
+    time: '07:30',
+    title: 'El Chaltén, Αργεντινή – Trekking Παταγονίας',
+    location: 'Εθνικό Πάρκο Los Glaciares (Βόρειος Τομέας)',
+    terminal: 'Αφετηρίες μονοπατιών εντός χωριού',
+    bookingRef: 'Εισιτήρια Πάρκου (APN)',
+    notes: 'Κύριες διαδρομές: Laguna de los Tres (Fitz Roy), Laguna Torre, Loma del Pliegue Tumbado. Κατεβάστε offline χάρτες & έχετε μετρητά (ARS).',
+    completed: false
+  },
+  {
+    id: 'ev-6',
+    type: 'bus',
+    date: '2026-12-25',
+    endDate: '',
+    time: '14:30',
+    title: 'Λεωφορείο El Chaltén → El Calafate',
+    location: 'Terminal El Chaltén → Terminal El Calafate',
+    terminal: 'Κεντρικός Σταθμός El Chaltén',
+    bookingRef: 'Προσθήκη Εισιτηρίου',
+    notes: 'Απογευματινή άφιξη (~17:30) στο El Calafate. Ξεκούραση, καλό φαγητό και ετοιμασία σακιδίου για το απαιτητικό Big Ice της επόμενης μέρας.',
+    completed: false
+  },
+  {
+    id: 'ev-7',
+    type: 'activity',
+    date: '2026-12-26',
+    endDate: '',
+    time: '07:00',
+    title: 'El Calafate – "Big Ice" Trekking στον Παγετώνα Perito Moreno',
+    location: 'Εθνικό Πάρκο Los Glaciares (Παγετώνας Perito Moreno)',
+    terminal: 'Παραλαβή από ξενοδοχείο / Puerto Bajo de las Sombras',
+    bookingRef: 'Κράτηση Hielo & Aventura',
+    notes: 'Ολοήμερη εκδρομή (~3.5–4 ώρες περπάτημα πάνω στον πάγο με κραμπόν). ΑΠΑΡΑΙΤΗΤΑ: αδιάβροχα ορειβατικά μποτάκια, γυαλιά ηλίου, γάντια, αντιανεμικό/αδιάβροχο, γεύμα & 1.5L νερό.',
+    completed: false
+  },
+  {
+    id: 'ev-8',
+    type: 'bus',
+    date: '2026-12-27',
+    endDate: '',
+    time: '08:00',
+    title: 'Διασυνοριακό Λεωφορείο El Calafate (AR) → Puerto Natales (CL)',
+    location: 'Σύνορα Cancha Carrera / Cerro Castillo → Puerto Natales',
+    terminal: 'Terminal El Calafate → Rodoviario Puerto Natales',
+    bookingRef: 'Προσθήκη Εισιτηρίου',
+    notes: 'ΠΡΟΣΟΧΗ SAG Χιλής: Απαγορεύονται αυστηρά φρέσκα φρούτα, λαχανικά, γαλακτοκομικά, κρέας και ξύλο! Έχετε διαβατήριο & έντυπο PDI πρόχειρα. Διάρκεια ~5.5–6 ώρες.',
+    completed: false
+  },
+  {
+    id: 'ev-9',
+    type: 'activity',
+    date: '2026-12-27',
+    endDate: '2026-12-30',
+    time: '14:30',
+    title: 'Puerto Natales & Πάρκο Torres del Paine (Ενοικίαση Αυτοκινήτου)',
+    location: 'Puerto Natales & Parque Nacional Torres del Paine',
+    terminal: 'Γραφείο Ενοικίασης Puerto Natales',
+    bookingRef: 'Κράτηση Αυτοκινήτου + Εισιτήρια CONAF',
+    notes: 'Παραλαβή αυτοκινήτου. Γεμίστε βενζίνη στο Puerto Natales (δεν έχει βενζινάδικο στο πάρκο!). Διαδρομές: Base Las Torres, Mirador Cuernos, Lago Grey.',
+    completed: false
+  },
+  {
+    id: 'ev-10',
+    type: 'flight',
+    date: '2026-12-31',
+    endDate: '',
+    time: '11:19',
+    title: 'Πτήση Punta Arenas (PUQ) → Σαντιάγο (SCL)',
+    location: 'Αεροδρόμιο Presidente Carlos Ibáñez del Campo (PUQ) → SCL',
+    terminal: 'Οδήγηση από Puerto Natales (~3 ώρες, φύγετε ~06:30!) → PUQ',
+    bookingRef: 'Προσθήκη PNR',
+    notes: 'Υπολογίστε ~3 ώρες οδήγηση από Puerto Natales προς αεροδρόμιο Punta Arenas + παράδοση αυτοκινήτου/ανεφοδιασμό. Προτείνεται αναχώρηση από Natales στις 06:15–06:30.',
+    completed: false
+  },
+  {
+    id: 'ev-11',
+    type: 'bus',
+    date: '2026-12-31',
+    endDate: '',
+    time: '18:25',
+    title: 'Λεωφορείο Σαντιάγο → Βαλπαραΐσο (Ρεβεγιόν Πρωτοχρονιάς)',
+    location: 'Terminal Alameda / Pajaritos (SCL) → Terminal Rodoviario Valparaíso',
+    terminal: 'Σταθμός Pajaritos (πολύ κοντά στο αεροδρόμιο SCL)',
+    bookingRef: 'Προσθήκη Εισιτηρίου (Turbus / Pullman)',
+    notes: 'Άφιξη ~20:10 στο Βαλπαραΐσο! Ετοιμαστείτε για το εντυπωσιακό Πρωτοχρονιάτικο σόου & τα πυροτεχνήματα στον κόλπο από τα miradores του Cerro Alegre / Concepción.',
+    completed: false
+  },
+  {
+    id: 'ev-12',
+    type: 'bus',
+    date: '2026-01-01',
+    endDate: '',
+    time: '13:40',
+    title: 'Λεωφορείο Βαλπαραΐσο → Σαντιάγο',
+    location: 'Terminal Valparaíso → Terminal Pajaritos / Alameda (Σαντιάγο)',
+    terminal: 'Rodoviario Valparaíso',
+    bookingRef: 'Προσθήκη Εισιτηρίου',
+    notes: 'Επιστροφή στο Σαντιάγο νωρίς το απόγευμα (~15:25). Χαλαρή βόλτα σε Lastarria / Cerro San Cristóbal / Costanera Center & δείπνο.',
+    completed: false
+  },
+  {
+    id: 'ev-13',
+    type: 'flight',
+    date: '2026-01-02',
+    endDate: '',
+    time: '11:45',
+    title: 'Πτήση Επιστροφής Σαντιάγο (SCL) → Αθήνα (ATH)',
+    location: 'Arturo Merino Benítez (SCL) → Ελ. Βενιζέλος (ATH)',
+    terminal: 'Terminal 2 (Internacional) - SCL',
+    bookingRef: 'Προσθήκη PNR',
+    notes: 'Άφιξη στο SCL 3 ώρες νωρίτερα (08:45). Καταναλώστε τυχόν υπόλοιπα χιλιανά πέσος (CLP) ή φέρτε κρασί Χιλής στις αποσκευές.',
+    completed: false
+  }
+];
+
+const DEFAULT_PACKING = [
+  {
+    id: 'cat-layers',
+    title: 'Σύστημα 3 Στρωμάτων & Trekking Ρούχα',
+    items: [
+      { id: 'p-1', text: 'Ισοθερμικές μπλούζες Merino Wool (2-3 τεμ.)', packed: false },
+      { id: 'p-2', text: 'Ισοθερμικό κολάν (1-2 τεμ. για παγετώνα & πρωινό κρύο)', packed: false },
+      { id: 'p-3', text: 'Fleece ή συνθετικό mid-layer με φερμουάρ', packed: false },
+      { id: 'p-4', text: 'Ελαφρύ πουπουλένιο μπουφάν (packable down jacket)', packed: false },
+      { id: 'p-5', text: 'Αντιανεμικό & αδιάβροχο μπουφάν (Gore-Tex / Hardshell με κουκούλα)', packed: false },
+      { id: 'p-6', text: 'Αδιάβροχο παντελόνι (over-trousers για βροχή/πάγο)', packed: false },
+      { id: 'p-7', text: 'Παντελόνια πεζοπορίας quick-dry (2-3 τεμ.)', packed: false },
+      { id: 'p-8', text: 'Κάλτσες πεζοπορίας Merino Wool (4-5 ζευγάρια)', packed: false },
+      { id: 'p-9', text: 'Σκούφος, περιλαίμιο (Buff) & αδιάβροχα/θερμά γάντια (υποχρεωτικά για Big Ice)', packed: false }
+    ]
+  },
+  {
+    id: 'cat-gear',
+    title: 'Υπόδηση & Εξοπλισμός Πεζοπορίας',
+    items: [
+      { id: 'p-10', text: 'Αδιάβροχα ορειβατικά μποτάκια (high-ankle, συμβατά με κραμπόν για Big Ice)', packed: false },
+      { id: 'p-11', text: 'Σακίδιο ημέρας 25–35L (για ημερήσιες πεζοπορίες)', packed: false },
+      { id: 'p-12', text: 'Αδιάβροχο κάλυμμα σακιδίου (Rain cover)', packed: false },
+      { id: 'p-13', text: 'Πτυσσόμενα μπατόν πεζοπορίας (επιτρέπονται μόνο σε παραδοτέα αποσκευή)', packed: false },
+      { id: 'p-14', text: 'Παγούρι ή θήκη νερού 1.5L (νερό βρύσης στο Chaltén είναι πόσιμο)', packed: false },
+      { id: 'p-15', text: 'Φακός κεφαλής (για πολύ πρωινές εκκινήσεις σε Las Torres/Fitz Roy)', packed: false },
+      { id: 'p-16', text: 'Στεγανός σάκος (Dry bag) ή σακούλες Ziploc για κινητό/έγγραφα', packed: false }
+    ]
+  },
+  {
+    id: 'cat-sun',
+    title: 'Προστασία Ήλιου & Υγεία',
+    items: [
+      { id: 'p-17', text: 'Γυαλιά ηλίου UV400 Cat 3–4 (απαραίτητα για αντανάκλαση πάγου στο Perito Moreno)', packed: false },
+      { id: 'p-18', text: 'Αντηλιακό προσώπου SPF 50+ (πολύ υψηλή ακτινοβολία UV στον Νότο)', packed: false },
+      { id: 'p-19', text: 'Lip balm με SPF 30+', packed: false },
+      { id: 'p-20', text: 'Επιθέματα φουσκάλων (Compeed) & ελαστικός επίδεσμος', packed: false },
+      { id: 'p-21', text: 'Ηλεκτρολύτες, παυσίπονα & προσωπικό φαρμακείο', packed: false }
+    ]
+  },
+  {
+    id: 'cat-city',
+    title: 'Πόλη & Ρεβεγιόν (Μπουένος Άιρες & Βαλπαραΐσο)',
+    items: [
+      { id: 'p-22', text: 'Καλοκαιρινά / smart-casual ρούχα για 30°C στο Μπουένος Άιρες', packed: false },
+      { id: 'p-23', text: 'Επίσημο/Smart-casual outfit για Πρωτοχρονιά στο Βαλπαραΐσο (+ ζακέτα για αέρα)', packed: false },
+      { id: 'p-24', text: 'Άνετα αθλητικά παπούτσια (sneakers) για περπάτημα σε πόλεις & αεροδρόμια', packed: false }
+    ]
+  },
+  {
+    id: 'cat-tech',
+    title: 'Έγγραφα, Πρίζες & Ηλεκτρονικά',
+    items: [
+      { id: 'p-25', text: 'Διαβατήριο (ισχύς >6 μήνες) + φωτοτυπία & ψηφιακό αντίγραφο', packed: false },
+      { id: 'p-26', text: 'Δίπλωμα οδήγησης (ευρωπαϊκό + διεθνές για ασφάλεια) + πιστωτική στο όνομα οδηγού', packed: false },
+      { id: 'p-27', text: 'Αντάπτορας πρίζας Τύπου I (Αργεντινή - 3 λοξές ακίδες)', packed: false },
+      { id: 'p-28', text: 'Αντάπτορας πρίζας Τύπου C / L (Χιλή - 3 ευθείες ακίδες, τα 2pin EU χωρούν συχνά)', packed: false },
+      { id: 'p-29', text: 'Powerbank 20.000mAh (το κρύο εξαντλεί γρήγορα τις μπαταρίες)', packed: false },
+      { id: 'p-30', text: 'Offline χάρτες (Maps.me / Organic Maps / AllTrails) για Αργεντινή & Χιλή', packed: false }
+    ]
+  }
+];
+
+const DEFAULT_RATES = {
+  arsOfficial: 1755,
+  arsBlue: 1810,
+  clp: 1116,
+  argMode: 'blue',
+  eurAmount: 50
+};
+
+const SAFETY_DATA = [
+  {
+    region: 'Αργεντινή – Μπουένος Άιρες',
+    badge: 'AR • BA',
+    contacts: [
+      { name: 'Άμεση Δράση / Αστυνομία (911)', desc: 'Ενιαίος αριθμός έκτακτης ανάγκης', phone: '911' },
+      { name: 'Ασθενοφόρο SAME (107)', desc: 'Δημόσια επείγουσα ιατρική βοήθεια', phone: '107' },
+      { name: 'Τουριστική Αστυνομία BA', desc: 'Απώλεια εγγράφων, αγγλόφωνη υποστήριξη', phone: '+541143465748', display: '+54 11 4346-5748' },
+      { name: 'Πρεσβεία Ελλάδος Μπουένος Άιρες', desc: 'Mariscal Ramón Castilla 2952, C1425DZF', phone: '+541148051100', display: '+54 11 4805-1100' },
+      { name: 'Ελληνική Πρεσβεία – Γραμμή Έκτακτης Ανάγκης', desc: 'Μόνο για επείγοντα περιστατικά Ελλήνων πολιτών', phone: '+5491166029431', display: '+54 9 11 6602-9431' }
+    ]
+  },
+  {
+    region: 'Αργεντινή – El Calafate & El Chaltén',
+    badge: 'AR • Παταγονία',
+    contacts: [
+      { name: 'Αστυνομία / Έκτακτη Ανάγκη', desc: 'Αστυνομία επαρχίας Santa Cruz', phone: '101' },
+      { name: 'Διάσωση Βουνού El Chaltén', desc: 'Comisión de Auxilio (CAX) – Ορειβατικά ατυχήματα', phone: '+5492962401000', display: '+54 9 2962 40-1000' },
+      { name: 'Νοσοκομείο SAMIC El Calafate', desc: 'Περιφερειακό νοσοκομείο υψηλής φροντίδας', phone: '+542902491832', display: '+54 2902 49-1832' },
+      { name: 'Κέντρο Υγείας El Chaltén', desc: 'Πρώτες βοήθειες & επείγοντα', phone: '+542962493033', display: '+54 2962 49-3033' }
+    ]
+  },
+  {
+    region: 'Χιλή – Puerto Natales & Torres del Paine',
+    badge: 'CL • Παταγονία',
+    contacts: [
+      { name: 'Carabineros Χιλής (Αστυνομία)', desc: 'Εθνική αστυνομία & οδική βοήθεια', phone: '133' },
+      { name: 'SAMU Ασθενοφόρο (131)', desc: 'Επείγουσα ιατρική διακομιδή', phone: '131' },
+      { name: 'Bomberos / Πυροσβεστική (132)', desc: 'Πυρκαγιές & τεχνικές διασώσεις', phone: '132' },
+      { name: 'CONAF – Torres del Paine', desc: 'Δασοφυλακή, έλεγχος μονοπατιών & διάσωση πάρκου', phone: '+56612691931', display: '+56 61 269-1931' },
+      { name: 'Νοσοκομείο Puerto Natales', desc: 'Hospital Dr. Augusto Essmann Burgos', phone: '+56612452100', display: '+56 61 245-2100' }
+    ]
+  },
+  {
+    region: 'Χιλή – Σαντιάγο & Βαλπαραΐσο',
+    badge: 'CL • Κεντρική',
+    contacts: [
+      { name: 'Carabineros (133) / SAMU (131)', desc: 'Άμεση αστυνομική επέμβαση', phone: '133' },
+      { name: 'Πρεσβεία Ελλάδος Σαντιάγο', desc: 'Jorge VI 306, Las Condes, Santiago', phone: '+56222128048', display: '+56 2 2212-8048' },
+      { name: 'Ελληνική Πρεσβεία – Έκτακτη Ανάγκη', desc: '24ωρη γραμμή επείγοντος Σαντιάγο', phone: '+56920943812', display: '+56 9 2094-3812' }
+    ]
+  }
+];
+
+const WEATHER_CITIES = [
+  { id: 'ba', name: 'Μπουένος Άιρες', lat: -34.6037, lon: -58.3816, dates: '19–21 Δεκ' },
+  { id: 'calafate', name: 'El Calafate', lat: -50.3379, lon: -72.2648, dates: '22, 25–26 Δεκ' },
+  { id: 'chalten', name: 'El Chaltén', lat: -49.3315, lon: -72.8863, dates: '22–25 Δεκ' },
+  { id: 'natales', name: 'Puerto Natales / TdP', lat: -51.7262, lon: -72.5062, dates: '27–30 Δεκ' },
+  { id: 'valpo', name: 'Βαλπαραΐσο', lat: -33.0472, lon: -71.6127, dates: '31 Δεκ – 1 Ιαν' },
+  { id: 'santiago', name: 'Σαντιάγο', lat: -33.4489, lon: -70.6693, dates: '1–2 Ιαν' }
+];
+
+const DAILY_WEATHER_PLAN = [
+  { date: '19 Δεκ', city: 'Μπουένος Άιρες', temp: '22° / 31°C', wind: '15 km/h', uv: 'Πολύ Υψηλός (9)', icon: '☀️', activity: 'Άφιξη & βόλτα στην πόλη', outfit: 'Ανάλαφρα καλοκαιρινά (λινό/βαμβακερό T-shirt, βερμούδα ή αέρινο παντελόνι), άνετα sneakers, γυαλιά ηλίου & καπέλο.' },
+  { date: '20 Δεκ', city: 'Μπουένος Άιρες', temp: '21° / 30°C', wind: '18 km/h', uv: 'Πολύ Υψηλός (9)', icon: '⛅', activity: 'Palermo, Recoleta, Teatro Colón', outfit: 'Καλοκαιρινό outfit ημέρας + ένα smart-casual πουκάμισο/μπλούζα για βραδινό Asado (τα εστιατόρια έχουν δυνατό κλιματισμό).' },
+  { date: '21 Δεκ', city: 'Μπουένος Άιρες', temp: '20° / 29°C', wind: '20 km/h', uv: 'Υψηλός (8)', icon: '☀️', activity: 'San Telmo / La Boca & ετοιμασία πτήσης', outfit: 'Ελαφριά ρούχα πόλης, έχετε πρόχειρα τα ορειβατικά ρούχα για την πρωινή πτήση στις 04:45.' },
+  { date: '22 Δεκ', city: 'El Calafate → El Chaltén', temp: '7° / 16°C', wind: '45–60 km/h', uv: 'Υψηλός (7)', icon: '💨', activity: 'Πτήση FTE, λεωφορείο & πρώτη βόλτα (Los Cóndores)', outfit: 'Παντελόνι trekking, ισοθερμικό/T-shirt, fleece & αντιανεμικό. Άνετο ντύσιμο για 3 ώρες λεωφορείο.' },
+  { date: '23 Δεκ', city: 'El Chaltén (Fitz Roy)', temp: '2° / 13°C (0°C στη λίμνη)', wind: '55–75 km/h', uv: 'Ακραίος στο υψόμετρο', icon: '🏔️', activity: 'Laguna de los Tres (20+ km)', outfit: 'Πλήρες 3-layer σύστημα: Merino βάση, fleece, packable down για τις στάσεις, Gore-Tex μπουφάν, σκούφος, γάντια, μποτάκια & γυαλιά ηλίου.' },
+  { date: '24 Δεκ', city: 'El Chaltén (Laguna Torre)', temp: '4° / 15°C', wind: '50–70 km/h', uv: 'Υψηλός (7)', icon: '🌦️', activity: 'Laguna Torre ή Loma del Pliegue Tumbado', outfit: 'Παντελόνι trekking, Merino + fleece + αδιάβροχο shell (συχνές ψιχάλες & δυνατός αέρας στη λίμνη), Buff για τον λαιμό.' },
+  { date: '25 Δεκ', city: 'El Chaltén → El Calafate', temp: '6° / 17°C', wind: '40 km/h', uv: 'Υψηλός (7)', icon: '⛅', activity: 'Χαλαρό πρωινό & λεωφορείο 14:30', outfit: 'Άνετο trekking παντελόνι/φούτερ & ελαφρύ μπουφάν. Ξεκούραση για το Big Ice.' },
+  { date: '26 Δεκ', city: 'Perito Moreno (Big Ice)', temp: '1° / 10°C (Πάγος ~0°C)', wind: '45–65 km/h', uv: 'Πολύ Υψηλός (Αντανάκλαση)', icon: '🧊', activity: 'Big Ice Glacier Trekking', outfit: 'ΥΠΟΧΡΕΩΤΙΚΑ: Αδιάβροχα ορειβατικά μποτάκια, ισοθερμικό πάνω/κάτω, fleece, αδιάβροχο/αντιανεμικό μπουφάν & παντελόνι, ζεστά/αδιάβροχα γάντια, σκούφος, γυαλιά Cat 3–4, SPF 50+.' },
+  { date: '27 Δεκ', city: 'El Calafate → Puerto Natales', temp: '7° / 16°C', wind: '50 km/h', uv: 'Υψηλός (7)', icon: '🚌', activity: 'Διασυνοριακό λεωφορείο & παραλαβή Ι.Χ.', outfit: 'Άνετο πολυεπίπεδο ντύσιμο (T-shirt + φούτερ/fleece + αντιανεμικό για τη στάση στα σύνορα).' },
+  { date: '28 Δεκ', city: 'Torres del Paine (Base Las Torres)', temp: '3° / 14°C', wind: '60–85 km/h', uv: 'Υψηλός (8)', icon: '⛰️', activity: 'Base Las Torres Trekking (20 km)', outfit: '3-layer trekking: Merino + fleece + Gore-Tex αντιανεμικό (δυνατές ριπές στη μοραίνα), αδιάβροχο παντελόνι στο σακίδιο, μπατόν & γυαλιά.' },
+  { date: '29 Δεκ', city: 'Torres del Paine (Mirador Cuernos / Grey)', temp: '5° / 15°C', wind: '65–90 km/h', uv: 'Υψηλός (7)', icon: '💨', activity: 'Οδήγηση & ημερήσια hikes (Salto Grande / Lago Grey)', outfit: 'Αντιανεμικό μπουφάν μόνιμα έξω, Buff, γυαλιά ηλίου (προσοχή στη σκόνη/ριπές), άνετα ρούχα για εναλλαγές αυτοκίνητο-μονοπάτι.' },
+  { date: '30 Δεκ', city: 'Torres del Paine / Puerto Natales', temp: '6° / 16°C', wind: '55 km/h', uv: 'Υψηλός (7)', icon: '🚗', activity: 'Mirador Cóndor / Φιορδ & προετοιμασία για PUQ', outfit: 'Πεζοπορικό παντελόνι, fleece, αντιανεμικό & αδιάβροχο shell.' },
+  { date: '31 Δεκ', city: 'Punta Arenas → Σαντιάγο → Βαλπαραΐσο', temp: 'PUQ 11°C / Valpo 16°–24°C', wind: '25 km/h', uv: 'Πολύ Υψηλός (9)', icon: '🎆', activity: 'Πτήση 11:19, Λεωφορείο 18:25 & Ρεβεγιόν NYE', outfit: 'Ντυθείτε σε στρώσεις για την πτήση. Για το Ρεβεγιόν στο Βαλπαραΐσο: Smart-casual σύνολο + οπωσδήποτε ζακέτα/μπουφάν για τη βραδινή δροσιά από τον Ειρηνικό!' },
+  { date: '01 Ιαν', city: 'Βαλπαραΐσο → Σαντιάγο', temp: '16° / 30°C', wind: '15 km/h', uv: 'Πολύ Υψηλός (10)', icon: '☀️', activity: 'Πρωινή βόλτα σε cerros, Λεωφορείο 13:40', outfit: 'Καλοκαιρινά ρούχα, άνετα παπούτσια για τα ανηφορικά σοκάκια/σκάλες του Βαλπαραΐσο, αντηλιακό & καπέλο.' },
+  { date: '02 Ιαν', city: 'Σαντιάγο → Αθήνα', temp: '17° / 31°C', wind: '12 km/h', uv: 'Πολύ Υψηλός (10)', icon: '✈️', activity: 'Πτήση επιστροφής 11:45', outfit: 'Άνετα ταξιδιωτικά ρούχα (βαμβακερό T-shirt, μακρύ παντελόνι & φούτερ/ζακέτα για την καμπίνα του αεροπλάνου).' }
+];
+
+const HIKING_GUIDES = [
+  {
+    region: 'El Chaltén (22–25 Δεκ)',
+    badge: 'Αργεντινή • Los Glaciares',
+    hikes: [
+      {
+        name: 'Laguna de los Tres (Fitz Roy)',
+        difficulty: 'Δύσκολο',
+        diffColor: 'rose',
+        distance: '20 – 22 km (με επιστροφή)',
+        elevation: '+850 m (απότομα τα τελευταία 1 km)',
+        duration: '7.5 – 9 ώρες',
+        tips: 'Ξεκινήστε πριν τις 07:30. Το τελευταίο 1 χλμ είναι απότομη ανηφόρα σε σαθρό πεδίο (+400m σε 1 ώρα). Πάρτε μπατόν! Μπορείτε να συνδυάσετε την επιστροφή από το Mirador Piedras Blancas. Υπάρχει καθαρό ρέμα για νερό στο Campamento Poincenot.'
+      },
+      {
+        name: 'Laguna Torre',
+        difficulty: 'Μέτριο',
+        diffColor: 'amber',
+        distance: '18 km (με επιστροφή)',
+        elevation: '+350 m',
+        duration: '5.5 – 6.5 ώρες',
+        tips: 'Πιο ήπια κλίση από το Fitz Roy, ιδανικό για δεύτερη μέρα. Στη λίμνη (όπου επιπλέουν παγόβουνα) φυσάει σχεδόν πάντα πάρα πολύ – φορέστε γάντια & αντιανεμικό. Συνεχίστε λίγο δεξιά στο Mirador Maestri για ακόμα καλύτερη θέα.'
+      },
+      {
+        name: 'Loma del Pliegue Tumbado',
+        difficulty: 'Μέτριο–Δύσκολο',
+        diffColor: 'orange',
+        distance: '19 km (με επιστροφή)',
+        elevation: '+1.050 m',
+        duration: '6 – 7 ώρες',
+        tips: 'Πανοραμική θέα 360° τόσο στο Fitz Roy όσο και στο Cerro Torre μαζί! Εκτεθειμένο στον άνεμο στο τελευταίο τμήμα, οπότε επιλέξτε τη μέρα με την καλύτερη πρόγνωση.'
+      }
+    ]
+  },
+  {
+    region: 'El Calafate (26 Δεκ)',
+    badge: 'Αργεντινή • Παγετώνας Perito Moreno',
+    hikes: [
+      {
+        name: 'Perito Moreno "Big Ice" Trekking',
+        difficulty: 'Απαιτητικό',
+        diffColor: 'rose',
+        distance: '~12 km (βουνό + πάγος)',
+        elevation: '+250 m',
+        duration: '7 ώρες εκδρομή (3.5–4 ώρες πάνω στον πάγο)',
+        tips: 'ΥΠΟΧΡΕΩΤΙΚΟΣ ΕΞΟΠΛΙΣΜΟΣ: Μποτάκια πεζοπορίας με σκληρή σόλα & αστράγαλο (όχι sneakers!), αδιάβροχο μπουφάν & παντελόνι, γάντια, γυαλιά ηλίου Cat 3–4, 1.5L νερό & ατομικό γεύμα. Οι οδηγοί σάς δίνουν κραμπόν & ζώνη. ΤΕΧΝΙΚΗ ΚΡΑΜΠΟΝ: Πατάτε με όλο το πέλμα κάθετα στον πάγο ("flat-footing"), περπατάτε με ελαφρώς ανοιχτά πόδια για να μην σκίσετε το παντελόνι και σηκώνετε καλά τα γόνατα.'
+      }
+    ]
+  },
+  {
+    region: 'Torres del Paine (27–30 Δεκ)',
+    badge: 'Χιλή • Με Ενοικιαζόμενο Αυτοκίνητο',
+    carAlert: {
+      title: 'Κρίσιμες Συμβουλές Ενοικίασης Αυτοκινήτου & Οδήγησης',
+      bullets: [
+        '⛽ ΒΕΝΖΙΝΗ ΜΟΝΟ ΣΤΟ PUERTO NATALES: Δεν υπάρχει κανένα βενζινάδικο μέσα στο Torres del Paine! Γεμίστε φουλ πριν φύγετε και πάρτε ίσως μπιτόνι μόνο αν κάνετε ακραίες αποστάσεις.',
+        '🪨 Χαλικόδρομοι (Ripio): Οι δρόμοι μέσα στο πάρκο είναι χαλικόδρομοι με λακκούβες. Κρατήστε ταχύτητα 40–50 km/h για να μην σπάσετε λάστιχο ή παρμπρίζ από πετραδάκια διερχόμενων.',
+        '💨 ΚΡΑΤΗΣΤΕ ΤΙΣ ΠΟΡΤΕΣ ΜΕ 2 ΧΕΡΙΑ: Οι ριπές ανέμου ξηλώνουν πόρτες αυτοκινήτων. Παρκάρετε με το καπό κόντρα στον άνεμο και ανοίγετε μία πόρτα τη φορά κρατώντας την γερά!',
+        '🎟️ Εισιτήρια CONAF: Αγοράστε εκ των προτέρων online στο pasesparques.cl (δεν πωλούνται μετρητοίς στην πύλη όταν έχει κόσμο).'
+      ]
+    },
+    hikes: [
+      {
+        name: 'Mirador Base Las Torres',
+        difficulty: 'Δύσκολο',
+        diffColor: 'rose',
+        distance: '20 – 22 km (με επιστροφή)',
+        elevation: '+900 m',
+        duration: '7.5 – 9 ώρες',
+        tips: 'Παρκάρετε νωρίς (07:00) στο Welcome Center / Central Sector. Το Πέρασμα των Ανέμων (Paso de los Vientos) έχει ακραίες ριπές, ενώ η τελευταία ώρα στη μοραίνα είναι πολύ πετρώδης. Γεμίστε νερό στα ποταμάκια (πριν το Chileno).'
+      },
+      {
+        name: 'Mirador Cuernos & Salto Grande',
+        difficulty: 'Εύκολο',
+        diffColor: 'emerald',
+        distance: '6 km (με επιστροφή)',
+        elevation: '+120 m',
+        duration: '2 – 2.5 ώρες',
+        tips: 'Ξεκινά από το πάρκινγκ Salto Grande (πρόσβαση με το αυτοκίνητο). Μικρή προσπάθεια, συγκλονιστική θέα στα Cuernos del Paine & τη λίμνη Nordenskjöld! Προσοχή στον πολύ δυνατό άνεμο.'
+      },
+      {
+        name: 'Lago Grey (Mirador & Κρεμαστές Γέφυρες ή Παραλία)',
+        difficulty: 'Εύκολο–Μέτριο',
+        diffColor: 'amber',
+        distance: '4 km (Παραλία) ή ~10 km (Καραβάκι/Γέφυρες)',
+        elevation: '+100 m',
+        duration: '1.5 – 3 ώρες',
+        tips: 'Οδηγήστε μέχρι το Hotel Lago Grey για εύκολο περίπατο στην παραλία με τα μπλε παγόβουνα. Αν έχετε χρόνο/διάθεση για 4 ώρες ορειβασία, το Mirador Ferrier από το Guardería Grey προσφέρει κορυφαία πανοραμική θέα.'
+      }
+    ]
+  }
+];
+
+const FOOD_DIRECTORY = [
+  { id: 'f-1', city: 'Μπουένος Άιρες', category: 'food', name: 'Don Julio Parrilla', rating: 4.9, price: '€€€', desc: 'Η θρυλική parrilla στο Palermo. Κορυφαίο Bife de Chorizo, ojo de bife & Malbec.', specialty: 'Bife de Chorizo & Provoleta', query: 'Don Julio Parrilla Palermo Buenos Aires', lat: -34.5861, lon: -58.4243 },
+  { id: 'f-2', city: 'Μπουένος Άιρες', category: 'food', name: 'El Preferido de Palermo', rating: 4.8, price: '€€', desc: 'Ροζ ιστορικό bodegón με εξαιρετικά milanesas, αλλαντικά & παγωτά.', specialty: 'Milanesa de Bife de Lomo', query: 'El Preferido de Palermo Buenos Aires', lat: -34.5866, lon: -58.4258 },
+  { id: 'f-3', city: 'Μπουένος Άιρες', category: 'food', name: 'La Mezzetta', rating: 4.7, price: '€', desc: 'Αυθεντική όρθια πιτσαρία με τη διάσημη fugazzetta γεμιστή με τυρί & κρεμμύδι.', specialty: 'Fugazzetta Rellena', query: 'La Mezzetta Villa Ortuzar Buenos Aires', lat: -34.5761, lon: -58.4628 },
+  { id: 'f-4', city: 'Μπουένος Άιρες', category: 'drink', name: 'Florería Atlántico', rating: 4.8, price: '€€€', desc: 'Από τα καλύτερα speakeasy bars στον κόσμο, κρυμμένο κάτω από ανθοπωλείο στο Retiro.', specialty: 'Signature Cocktails & Gin', query: 'Floreria Atlantico Retiro Buenos Aires', lat: -34.5931, lon: -58.3802 },
+  { id: 'f-5', city: 'El Chaltén', category: 'food', name: 'La Tapera', rating: 4.8, price: '€€', desc: 'Ζεστό ξύλινο εστιατόριο με σπιτικό αρνάκι Παταγονίας, σούπες & πάστα.', specialty: 'Cordero Patagónico στη γάστρα', query: 'La Tapera El Chalten Argentina', lat: -49.3312, lon: -72.8856 },
+  { id: 'f-6', city: 'El Chaltén', category: 'food', name: 'Curcuma Cocina Natural', rating: 4.7, price: '€€', desc: 'Φρέσκα, θρεπτικά πιάτα & σούπες ιδανικά για ανάκτηση ενέργειας μετά το trekking.', specialty: 'Guiso de Lentejas / Curry', query: 'Curcuma El Chalten Argentina', lat: -49.3304, lon: -72.8869 },
+  { id: 'f-7', city: 'El Chaltén', category: 'drink', name: 'La Cervecería Chaltén', rating: 4.7, price: '€€', desc: 'Η κλασική μικροζυθοποιία του χωριού. Το απόλυτο στέκι μετά το Fitz Roy.', specialty: 'Χειροποίητη IPA & Locro', query: 'La Cerveceria El Chalten Argentina', lat: -49.3316, lon: -72.8871 },
+  { id: 'f-8', city: 'El Calafate', category: 'food', name: 'La Tablita', rating: 4.8, price: '€€€', desc: 'Θρυλικό asador από το 1968 για αρνί Παταγονίας στον σταυρό (al asador).', specialty: 'Cordero al Asador', query: 'La Tablita El Calafate Argentina', lat: -50.3396, lon: -72.2618 },
+  { id: 'f-9', city: 'El Calafate', category: 'food', name: 'Don Pichón', rating: 4.6, price: '€€', desc: 'Πανοραμική θέα στη λίμνη Argentino, υπέροχο αρνάκι & ψητά λαχανικά.', specialty: 'Αρνί & Πέστροφα Παταγονίας', query: 'Don Pichon El Calafate Argentina', lat: -50.3432, lon: -72.2654 },
+  { id: 'f-10', city: 'El Calafate', category: 'drink', name: 'Borges y Álvarez Libro Bar', rating: 4.8, price: '€', desc: 'Ατμοσφαιρικό βιβλιοκαφέ–μπαρ για ζεστή σοκολάτα, κρασί & Calafate Sour.', specialty: 'Calafate Berry Sour', query: 'Borges y Alvarez Libro Bar El Calafate', lat: -50.3383, lon: -72.2665 },
+  { id: 'f-11', city: 'Puerto Natales', category: 'food', name: 'Santolla', rating: 4.9, price: '€€€', desc: 'Μικρό διάσημο μαγαζί για φρέσκο βασιλικό κάβουρα Παταγονίας (Centolla) & θαλασσινά.', specialty: 'Centolla (King Crab) & Chupe', query: 'Santolla Puerto Natales Chile', lat: -51.7279, lon: -72.5078 },
+  { id: 'f-12', city: 'Puerto Natales', category: 'food', name: 'Afrigonia', rating: 4.8, price: '€€', desc: 'Δημιουργική κουζίνα Χιλής–Αφρικής με άγριο σολωμό, guanaco & θαλασσινά.', specialty: 'Φιλέτο Congrio / Salmon', query: 'Afrigonia Puerto Natales Chile', lat: -51.7254, lon: -72.5038 },
+  { id: 'f-13', city: 'Puerto Natales', category: 'drink', name: 'Last Hope Distillery', rating: 4.9, price: '€€', desc: 'Το νοτιότερο αποστακτήριο gin στον κόσμο! Τέλεια κοκτέιλ με άγρια βότανα.', specialty: 'Calafate Gin & Tonic', query: 'Last Hope Distillery Puerto Natales Chile', lat: -51.7243, lon: -72.5021 },
+  { id: 'f-14', city: 'Βαλπαραΐσο', category: 'food', name: 'La Concepción', rating: 4.7, price: '€€€', desc: 'Εκπληκτική θέα στον κόλπο του Βαλπαραΐσο, φρέσκο σεβίτσε & ψάρι ημέρας.', specialty: 'Ceviche & Reineta a la plancha', query: 'Restaurante La Concepcion Valparaiso Chile', lat: -33.0422, lon: -71.6272 },
+  { id: 'f-15', city: 'Βαλπαραΐσο', category: 'food', name: 'J Cruz M.', rating: 4.6, price: '€', desc: 'Ο ναός της παραδοσιακής "Chorrillana" (πατάτες, μοσχάρι, καραμελωμένα κρεμμύδια, αυγό).', specialty: 'Αυθεντική Chorrillana', query: 'J Cruz M Valparaiso Chile', lat: -33.0461, lon: -71.6197 },
+  { id: 'f-16', city: 'Βαλπαραΐσο', category: 'drink', name: 'Bar Cinzano', rating: 4.6, price: '€€', desc: 'Ιστορικό μποέμ μπαρ από το 1896 με ζωντανή μουσική & Pisco Sour.', specialty: 'Pisco Sour Catedral', query: 'Bar Cinzano Valparaiso Chile', lat: -33.0457, lon: -71.6213 },
+  { id: 'f-17', city: 'Σαντιάγο', category: 'food', name: 'Bocanariz', rating: 4.8, price: '€€€', desc: 'Το κορυφαίο wine bar στο Lastarria με πάνω από 300 ετικέτες κρασιών Χιλής & tapas.', specialty: 'Carmenère Flights & Empanadas', query: 'Bocanariz Lastarria Santiago Chile', lat: -33.4385, lon: -70.6406 },
+  { id: 'f-18', city: 'Σαντιάγο', category: 'food', name: 'La Piojera', rating: 4.5, price: '€', desc: 'Παραδοσιακή picada του Σαντιάγο, διάσημη για το κοκτέιλ "Terremoto" & παϊδάκια.', specialty: 'Terremoto & Pernil', query: 'La Piojera Santiago Chile', lat: -33.4337, lon: -70.6512 },
+  { id: 'f-19', city: 'Σαντιάγο', category: 'drink', name: 'Chipe Libre - República Independiente del Pisco', rating: 4.7, price: '€€', desc: 'Μεγάλη ποικιλία από Pisco Χιλής & Περού σε ζωντανή αυλή στο Lastarria.', specialty: 'Pisco Sour & Ceviche', query: 'Chipe Libre Lastarria Santiago Chile', lat: -33.4388, lon: -70.6401 }
+];
+
+function loadState(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+  } catch (e) {
+    return JSON.parse(JSON.stringify(fallback));
+  }
+}
+
+function saveState(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+}
+
+let state = {
+  activeTab: localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB) || 'schedule',
+  schedule: loadState(STORAGE_KEYS.SCHEDULE, DEFAULT_SCHEDULE),
+  packing: loadState(STORAGE_KEYS.PACKING, DEFAULT_PACKING),
+  rates: loadState(STORAGE_KEYS.RATES, DEFAULT_RATES),
+  scheduleFilter: 'all',
+  foodCityFilter: 'Όλες',
+  foodCatFilter: 'all',
+  foodSearch: '',
+  weatherLive: {},
+  userCoords: null
+};
+
+const GREEK_MONTHS = ['Ιαν', 'Φεβ', 'Μαρ', 'Απρ', 'Μαΐ', 'Ιουν', 'Ιουλ', 'Αυγ', 'Σεπ', 'Οκτ', 'Νοε', 'Δεκ'];
+const GREEK_DAYS = ['Κυρ', 'Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σάβ'];
+
+function formatDateEl(isoDate) {
+  if (!isoDate) return '';
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  return `${GREEK_DAYS[dt.getDay()]} ${d} ${GREEK_MONTHS[m - 1]}`;
+}
+
+function formatDateShort(isoDate) {
+  if (!isoDate) return '';
+  const [y, m, d] = isoDate.split('-').map(Number);
+  return `${String(d).padStart(2, '0')} ${GREEK_MONTHS[m - 1]}`;
+}
+
+function addMinutesToDateTime(isoDate, timeStr, deltaMinutes) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const [hh, mm] = (timeStr || '00:00').split(':').map(Number);
+  const dt = new Date(y, m - 1, d, hh, mm, 0);
+  dt.setMinutes(dt.getMinutes() + deltaMinutes);
+  const outDate = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  const outTime = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+  return { date: outDate, time: outTime };
+}
+
+function computeReminders(events) {
+  const reminders = [];
+  events.forEach(ev => {
+    if (ev.type === 'flight') {
+      const checkin = addMinutesToDateTime(ev.date, ev.time, -24 * 60);
+      reminders.push({
+        id: `rem-chk-${ev.id}`,
+        parentId: ev.id,
+        kind: 'checkin',
+        date: checkin.date,
+        time: checkin.time,
+        label: `24h Online Check-in: ${ev.title}`,
+        sub: `Αναχώρηση ${formatDateShort(ev.date)} στις ${ev.time}`
+      });
+      const airport = addMinutesToDateTime(ev.date, ev.time, -150);
+      reminders.push({
+        id: `rem-apt-${ev.id}`,
+        parentId: ev.id,
+        kind: 'airport',
+        date: airport.date,
+        time: airport.time,
+        label: `Άφιξη Αεροδρόμιο (2.5h πριν): ${ev.title}`,
+        sub: ev.terminal || ev.location
+      });
+    } else if (ev.type === 'bus') {
+      const early = addMinutesToDateTime(ev.date, ev.time, -60);
+      reminders.push({
+        id: `rem-bus-${ev.id}`,
+        parentId: ev.id,
+        kind: 'bus_early',
+        date: early.date,
+        time: early.time,
+        label: `1h νωρίτερα στον Σταθμό: ${ev.title}`,
+        sub: `Αναχώρηση στις ${ev.time} • ${ev.terminal || ev.location}`
+      });
+    }
+  });
+  return reminders.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  const msg = document.getElementById('toast-msg');
+  msg.innerHTML = `<span class="text-glacier-500">${ICONS.check}</span><span>${message}</span>`;
+  toast.classList.remove('opacity-0', '-translate-y-2');
+  toast.classList.add('opacity-100', 'translate-y-0');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => {
+    toast.classList.add('opacity-0', '-translate-y-2');
+    toast.classList.remove('opacity-100', 'translate-y-0');
+  }, 2200);
+}
+
+function copyText(text) {
+  navigator.clipboard?.writeText(text).then(() => {
+    showToast(`Αντιγράφηκε: ${text}`);
+  }).catch(() => {
+    showToast(`Αριθμός: ${text}`);
+  });
+}
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1);
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+}
+
+function renderNavigation() {
+  const dNav = document.getElementById('desktop-nav');
+  const mNav = document.getElementById('mobile-nav');
+
+  dNav.innerHTML = TABS.map(t => {
+    const active = state.activeTab === t.id;
+    return `
+      <button onclick="switchTab('${t.id}')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+        active ? 'bg-glacier-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+      }">
+        ${ICONS[t.icon]}
+        <span>${t.label}</span>
+      </button>
+    `;
+  }).join('');
+
+  mNav.innerHTML = TABS.map(t => {
+    const active = state.activeTab === t.id;
+    return `
+      <button onclick="switchTab('${t.id}')" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-colors ${
+        active ? 'text-glacier-700' : 'text-slate-500 hover:text-slate-800'
+      }">
+        <div class="p-1 rounded-lg ${active ? 'bg-glacier-100 text-glacier-700' : ''}">
+          ${ICONS[t.icon]}
+        </div>
+        <span class="text-[10px] font-bold tracking-tight leading-none truncate max-w-full px-0.5">${t.shortLabel}</span>
+      </button>
+    `;
+  }).join('');
+
+  const nextEv = [...state.schedule]
+    .filter(e => !e.completed)
+    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
+  const cdText = document.getElementById('countdown-text');
+  if (nextEv) {
+    cdText.textContent = `${formatDateShort(nextEv.date)} • ${nextEv.time}`;
+  } else {
+    cdText.textContent = 'Ολοκληρώθηκε!';
+  }
+}
+
+function switchTab(tabId) {
+  state.activeTab = tabId;
+  localStorage.setItem(STORAGE_KEYS.ACTIVE_TAB, tabId);
+  renderNavigation();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderSchedule() {
+  const sorted = [...state.schedule].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const reminders = computeReminders(sorted);
+  const completedCount = sorted.filter(e => e.completed).length;
+
+  const typeMeta = {
+    flight: { badge: 'Πτήση', bg: 'bg-sky-50 text-sky-700 border-sky-200', icon: ICONS.plane },
+    bus: { badge: 'Λεωφορείο', bg: 'bg-terracotta-50 text-terracotta-700 border-terracotta-100', icon: ICONS.bus },
+    activity: { badge: 'Εκδρομή / Trek', bg: 'bg-glacier-50 text-glacier-700 border-glacier-100', icon: ICONS.mountain },
+    stay: { badge: 'Διαμονή / Πόλη', bg: 'bg-indigo-50 text-indigo-700 border-indigo-200', icon: ICONS.pin }
+  };
+
+  let filteredEvents = sorted;
+  if (state.scheduleFilter === 'transport') {
+    filteredEvents = sorted.filter(e => e.type === 'flight' || e.type === 'bus');
+  }
+
+  return `
+    <div class="space-y-4 animate-in">
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-glacier-900 text-white rounded-2xl p-4 sm:p-5 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-glacier-100 bg-white/10 px-2.5 py-1 rounded-full">
+              ${ICONS.calendar} Χρονοδιάγραμμα &amp; Υπενθυμίσεις
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-2">Πρόγραμμα Ταξιδιού (19 Δεκ – 2 Ιαν)</h2>
+            <p class="text-xs text-slate-300 mt-0.5">${completedCount}/${sorted.length} στάδια ολοκληρωμένα • Αυτόματος υπολογισμός 24h Check-in &amp; 1h άφιξης</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openEventModal()" class="inline-flex items-center gap-1.5 bg-glacier-500 hover:bg-glacier-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow transition">
+              ${ICONS.plus} Νέα Προσθήκη
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200 shadow-sm">
+          <button onclick="setScheduleFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.scheduleFilter==='all' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}">Όλα (${sorted.length})</button>
+          <button onclick="setScheduleFilter('transport')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.scheduleFilter==='transport' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}">Πτήσεις &amp; ΚΤΕΛ</button>
+          <button onclick="setScheduleFilter('reminders')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.scheduleFilter==='reminders' ? 'bg-terracotta-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">Υπενθυμίσεις (${reminders.length})</button>
+        </div>
+        <button onclick="resetSchedule()" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 underline px-2">Επαναφορά αρχικού</button>
+      </div>
+
+      ${state.scheduleFilter === 'reminders' ? `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-center gap-2 border-b border-slate-100 pb-2.5">
+            <span class="p-2 rounded-xl bg-terracotta-50 text-terracotta-600">${ICONS.bell}</span>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">Αυτόματες Ειδοποιήσεις Check-in &amp; Μετακινήσεων</h3>
+              <p class="text-[11px] text-slate-500">Ενημερώνονται αυτόματα όταν επεξεργάζεστε την ώρα μιας πτήσης ή λεωφορείου.</p>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            ${reminders.map(r => {
+              const isCheckin = r.kind === 'checkin';
+              const isBus = r.kind === 'bus_early';
+              return `
+                <div class="flex items-start justify-between gap-3 p-3 rounded-xl border ${isCheckin ? 'bg-sky-50/70 border-sky-200' : isBus ? 'bg-amber-50/70 border-amber-200' : 'bg-slate-50 border-slate-200'}">
+                  <div class="flex items-start gap-2.5">
+                    <span class="mt-0.5 px-2 py-1 rounded-lg text-[11px] font-mono font-bold ${isCheckin ? 'bg-sky-600 text-white' : isBus ? 'bg-amber-600 text-white' : 'bg-slate-700 text-white'}">
+                      ${formatDateShort(r.date)}<br/>${r.time}
+                    </span>
+                    <div>
+                      <div class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(r.label)}</div>
+                      <div class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(r.sub)}</div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      ` : `
+        <div class="space-y-3">
+          ${filteredEvents.map(ev => {
+            const meta = typeMeta[ev.type] || typeMeta.activity;
+            const dateLabel = ev.endDate ? `${formatDateShort(ev.date)} – ${formatDateShort(ev.endDate)}` : formatDateEl(ev.date);
+            const evReminders = reminders.filter(r => r.parentId === ev.id);
+
+            return `
+              <div class="bg-white rounded-2xl border ${ev.completed ? 'border-emerald-200 bg-emerald-50/20 opacity-80' : 'border-slate-200'} p-4 shadow-sm transition hover:shadow-md">
+                <div class="flex items-start justify-between gap-2.5">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="toggleEventComplete('${ev.id}')" title="Σήμανση ως ολοκληρωμένο" class="w-6 h-6 rounded-lg border-2 flex items-center justify-center transition shrink-0 ${
+                      ev.completed ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 hover:border-glacier-500 bg-white'
+                    }">
+                      ${ev.completed ? ICONS.check : ''}
+                    </button>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${meta.bg}">
+                      ${meta.icon} ${meta.badge}
+                    </span>
+                    <span class="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2.5 py-0.5 rounded-lg">
+                      ${dateLabel} • ${ev.time}
+                    </span>
+                  </div>
+
+                  <button onclick="openEventModal('${ev.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition shrink-0">
+                    ${ICONS.edit} Επεξεργασία
+                  </button>
+                </div>
+
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-2.5 ${ev.completed ? 'line-through text-slate-500' : ''}">${escapeHtml(ev.title)}</h3>
+
+                <div class="mt-2 space-y-1 text-xs text-slate-600">
+                  <div class="flex items-start gap-1.5">
+                    <span class="text-glacier-600 mt-0.5 shrink-0">${ICONS.pin}</span>
+                    <span><strong>Διαδρομή / Τοποθεσία:</strong> ${escapeHtml(ev.location)}</span>
+                  </div>
+                  ${ev.terminal ? `<div class="pl-5 text-[11px] text-slate-500"><strong>Σταθμός / Terminal:</strong> ${escapeHtml(ev.terminal)}</div>` : ''}
+                  ${ev.bookingRef ? `<div class="pl-5 text-[11px] text-slate-500"><strong>Κωδικός Κράτησης (PNR):</strong> <span class="font-mono font-semibold text-slate-700">${escapeHtml(ev.bookingRef)}</span></div>` : ''}
+                </div>
+
+                ${ev.notes ? `
+                  <div class="mt-2.5 bg-slate-50 border border-slate-100 rounded-xl p-2.5 text-xs text-slate-700 leading-relaxed">
+                    ${escapeHtml(ev.notes)}
+                  </div>
+                ` : ''}
+
+                ${evReminders.length ? `
+                  <div class="mt-2.5 flex flex-wrap gap-1.5">
+                    ${evReminders.map(r => `
+                      <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg ${
+                        r.kind === 'checkin' ? 'bg-sky-50 text-sky-800 border border-sky-200' :
+                        r.kind === 'bus_early' ? 'bg-amber-50 text-amber-800 border border-amber-200' :
+                        'bg-slate-100 text-slate-700 border border-slate-200'
+                      }">
+                        ${ICONS.bell}
+                        ${r.kind === 'checkin' ? `Check-in 24h: ${formatDateShort(r.date)} ${r.time}` :
+                          r.kind === 'bus_early' ? `Στον σταθμό 1h πριν: ${r.time}` :
+                          `Αεροδρόμιο: ${r.time}`}
+                      </span>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function setScheduleFilter(f) {
+  state.scheduleFilter = f;
+  renderMain();
+}
+
+function toggleEventComplete(id) {
+  const ev = state.schedule.find(e => e.id === id);
+  if (ev) {
+    ev.completed = !ev.completed;
+    saveState(STORAGE_KEYS.SCHEDULE, state.schedule);
+    renderNavigation();
+    renderMain();
+    showToast(ev.completed ? 'Σημειώθηκε ως ολοκληρωμένο!' : 'Επανήλθε σε εκκρεμότητα');
+  }
+}
+
+function resetSchedule() {
+  if (confirm('Θέλετε σίγουρα να επαναφέρετε το αρχικό πρόγραμμα; Θα χαθούν οι τροποποιήσεις σας.')) {
+    state.schedule = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+    saveState(STORAGE_KEYS.SCHEDULE, state.schedule);
+    renderNavigation();
+    renderMain();
+    showToast('Το πρόγραμμα επαναφέρθηκε');
+  }
+}
+
+function openEventModal(id = null) {
+  const existing = id ? state.schedule.find(e => e.id === id) : null;
+  const ev = existing || {
+    id: 'ev-' + Date.now(),
+    type: 'activity',
+    date: '2026-12-23',
+    endDate: '',
+    time: '09:00',
+    title: '',
+    location: '',
+    terminal: '',
+    bookingRef: '',
+    notes: '',
+    completed: false
+  };
+
+  const root = document.getElementById('modal-root');
+  root.classList.remove('hidden');
+  root.innerHTML = `
+    <div class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeModal()">
+      <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto animate-in">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+          <h3 class="text-base font-extrabold text-slate-900">${existing ? 'Επεξεργασία Στοιχείου' : 'Νέα Προσθήκη στο Πρόγραμμα'}</h3>
+          <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">✕</button>
+        </div>
+
+        <form onsubmit="saveEventForm(event, '${existing ? existing.id : ''}')" class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Τύπος</label>
+              <select id="f-type" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white font-semibold">
+                <option value="flight" ${ev.type==='flight'?'selected':''}>✈️ Πτήση (με Check-in 24h)</option>
+                <option value="bus" ${ev.type==='bus'?'selected':''}>🚌 Λεωφορείο (με ειδοπ. 1h)</option>
+                <option value="activity" ${ev.type==='activity'?'selected':''}>🏔️ Εκδρομή / Trekking</option>
+                <option value="stay" ${ev.type==='stay'?'selected':''}>📍 Διαμονή / Πόλη</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Ώρα (24h)</label>
+              <input id="f-time" type="time" value="${escapeHtml(ev.time)}" required class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono font-bold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Ημερομηνία Έναρξης</label>
+              <input id="f-date" type="date" value="${escapeHtml(ev.date)}" required class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Λήξη (προαιρετικό)</label>
+              <input id="f-endDate" type="date" value="${escapeHtml(ev.endDate)}" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Τίτλος</label>
+            <input id="f-title" type="text" value="${escapeHtml(ev.title)}" required placeholder="π.χ. Πτήση Buenos Aires → El Calafate" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-semibold" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Τοποθεσία / Διαδρομή</label>
+            <input id="f-location" type="text" value="${escapeHtml(ev.location)}" placeholder="π.χ. AEP → FTE" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Terminal / Σταθμός</label>
+              <input id="f-terminal" type="text" value="${escapeHtml(ev.terminal)}" placeholder="π.χ. Terminal 2 / Πλατφόρμα 4" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Κωδικός Κράτησης (PNR)</label>
+              <input id="f-ref" type="text" value="${escapeHtml(ev.bookingRef)}" placeholder="π.χ. XY82KP" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Σημειώσεις</label>
+            <textarea id="f-notes" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2">${escapeHtml(ev.notes)}</textarea>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2">
+            ${existing ? `
+              <button type="button" onclick="deleteScheduleEvent('${existing.id}')" class="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">
+                ${ICONS.trash} Διαγραφή
+              </button>
+            ` : '<div></div>'}
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Ακύρωση</button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-glacier-600 hover:bg-glacier-700 text-white font-bold shadow">Αποθήκευση</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
+function saveEventForm(e, existingId) {
+  e.preventDefault();
+  const payload = {
+    id: existingId || 'ev-' + Date.now(),
+    type: document.getElementById('f-type').value,
+    date: document.getElementById('f-date').value,
+    endDate: document.getElementById('f-endDate').value,
+    time: document.getElementById('f-time').value,
+    title: document.getElementById('f-title').value.trim(),
+    location: document.getElementById('f-location').value.trim(),
+    terminal: document.getElementById('f-terminal').value.trim(),
+    bookingRef: document.getElementById('f-ref').value.trim(),
+    notes: document.getElementById('f-notes').value.trim(),
+    completed: existingId ? (state.schedule.find(x => x.id === existingId)?.completed || false) : false
+  };
+
+  if (existingId) {
+    const idx = state.schedule.findIndex(x => x.id === existingId);
+    if (idx !== -1) state.schedule[idx] = payload;
+  } else {
+    state.schedule.push(payload);
+  }
+  saveState(STORAGE_KEYS.SCHEDULE, state.schedule);
+  closeModal();
+  renderNavigation();
+  renderMain();
+  showToast('Οι αλλαγές αποθηκεύτηκαν!');
+}
+
+function deleteScheduleEvent(id) {
+  state.schedule = state.schedule.filter(x => x.id !== id);
+  saveState(STORAGE_KEYS.SCHEDULE, state.schedule);
+  closeModal();
+  renderNavigation();
+  renderMain();
+  showToast('Το στοιχείο διαγράφηκε');
+}
+
+function closeModal() {
+  const root = document.getElementById('modal-root');
+  root.classList.add('hidden');
+  root.innerHTML = '';
+}
+
+function renderPacking() {
+  const allItems = state.packing.flatMap(c => c.items);
+  const packedCount = allItems.filter(i => i.packed).length;
+  const pct = allItems.length ? Math.round((packedCount / allItems.length) * 100) : 0;
+
+  return `
+    <div class="space-y-4 animate-in">
+      <div class="bg-gradient-to-br from-slate-900 to-glacier-900 text-white rounded-2xl p-4 sm:p-5 shadow-md">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-glacier-100 bg-white/10 px-2.5 py-1 rounded-full">Έξυπνη Λίστα Παταγονίας</span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-2">Λίστα Βαλίτσας</h2>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl font-extrabold font-mono text-glacier-100">${pct}%</div>
+            <div class="text-[11px] text-slate-300">${packedCount} από ${allItems.length} είδη</div>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mt-3">
+          <div class="h-full bg-gradient-to-r from-glacier-500 to-emerald-400 transition-all duration-300" style="width:${pct}%"></div>
+        </div>
+      </div>
+
+      <form onsubmit="addPackingItem(event)" class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-col sm:flex-row gap-2">
+        <input id="pack-new-text" type="text" required placeholder="Προσθήκη νέου αντικειμένου (π.χ. Φορτιστής κάμερας)..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-glacier-500" />
+        <select id="pack-new-cat" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white font-semibold">
+          ${state.packing.map(c => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join('')}
+        </select>
+        <button type="submit" class="inline-flex items-center justify-center gap-1 bg-glacier-600 hover:bg-glacier-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+          ${ICONS.plus} Προσθήκη
+        </button>
+      </form>
+
+      <div class="space-y-3">
+        ${state.packing.map(cat => {
+          const catPacked = cat.items.filter(i => i.packed).length;
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+              <div class="px-4 py-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="text-xs sm:text-sm font-extrabold text-slate-800">${escapeHtml(cat.title)}</h3>
+                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full ${catPacked === cat.items.length && cat.items.length > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-700'}">
+                  ${catPacked}/${cat.items.length}
+                </span>
+              </div>
+              <div class="divide-y divide-slate-100">
+                ${cat.items.map(item => `
+                  <div class="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-slate-50/70 transition">
+                    <label class="flex items-center gap-3 flex-1 cursor-pointer select-none">
+                      <input type="checkbox" ${item.packed ? 'checked' : ''} onchange="togglePackItem('${cat.id}', '${item.id}')" class="w-4 h-4 rounded accent-glacier-600 cursor-pointer shrink-0" />
+                      <span class="text-xs sm:text-sm ${item.packed ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${escapeHtml(item.text)}</span>
+                    </label>
+                    <button onclick="deletePackItem('${cat.id}', '${item.id}')" class="text-slate-300 hover:text-rose-500 p-1 transition" title="Διαγραφή">
+                      ${ICONS.trash}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="text-center pt-1">
+        <button onclick="resetPacking()" class="text-xs text-slate-500 hover:text-rose-600 underline font-semibold">Επαναφορά προεπιλεγμένης λίστας</button>
+      </div>
+    </div>
+  `;
+}
+
+function togglePackItem(catId, itemId) {
+  const cat = state.packing.find(c => c.id === catId);
+  const item = cat?.items.find(i => i.id === itemId);
+  if (item) {
+    item.packed = !item.packed;
+    saveState(STORAGE_KEYS.PACKING, state.packing);
+    renderMain();
+  }
+}
+
+function addPackingItem(e) {
+  e.preventDefault();
+  const txt = document.getElementById('pack-new-text').value.trim();
+  const catId = document.getElementById('pack-new-cat').value;
+  if (!txt) return;
+  const cat = state.packing.find(c => c.id === catId);
+  if (cat) {
+    cat.items.unshift({ id: 'p-' + Date.now(), text: txt, packed: false });
+    saveState(STORAGE_KEYS.PACKING, state.packing);
+    renderMain();
+    showToast('Προστέθηκε στη βαλίτσα!');
+  }
+}
+
+function deletePackItem(catId, itemId) {
+  const cat = state.packing.find(c => c.id === catId);
+  if (cat) {
+    cat.items = cat.items.filter(i => i.id !== itemId);
+    saveState(STORAGE_KEYS.PACKING, state.packing);
+    renderMain();
+  }
+}
+
+function resetPacking() {
+  if (confirm('Επαναφορά της λίστας βαλίτσας στις αρχικές προτάσεις;')) {
+    state.packing = JSON.parse(JSON.stringify(DEFAULT_PACKING));
+    saveState(STORAGE_KEYS.PACKING, state.packing);
+    renderMain();
+    showToast('Η λίστα επαναφέρθηκε');
+  }
+}
+
+function renderCurrency() {
+  const r = state.rates;
+  const activeArsRate = r.argMode === 'blue' ? r.arsBlue : r.arsOfficial;
+  const eurVal = Number(r.eurAmount) || 0;
+  const arsVal = Math.round(eurVal * activeArsRate);
+  const clpVal = Math.round(eurVal * r.clp);
+  const quickAmounts = [5, 10, 20, 50, 100];
+
+  return `
+    <div class="space-y-4 animate-in">
+      <div class="bg-gradient-to-br from-slate-900 to-teal-900 text-white rounded-2xl p-4 sm:p-5 shadow-md">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-glacier-100 bg-white/10 px-2.5 py-1 rounded-full">Offline Μετατροπέας Νομισμάτων</span>
+        <h2 class="text-lg sm:text-xl font-extrabold mt-2">Ευρώ (€) • Πέσο Αργεντινής (ARS) • Πέσο Χιλής (CLP)</h2>
+        <p class="text-xs text-slate-300 mt-1">Πληκτρολογήστε σε οποιοδήποτε νόμισμα για άμεση μετατροπή. Λειτουργεί 100% χωρίς ίντερνετ.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <div class="text-xs font-extrabold text-slate-900">Λειτουργία Ισοτιμίας Αργεντινής (ARS)</div>
+            <div class="text-[11px] text-slate-500">Επιλέξτε μεταξύ Επίσημης (Official) &amp; Τουριστικής (MEP / Blue)</div>
+          </div>
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button onclick="setArgMode('official')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${r.argMode==='official' ? 'bg-slate-900 text-white shadow' : 'text-slate-600'}">
+              Επίσημη
+            </button>
+            <button onclick="setArgMode('blue')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${r.argMode==='blue' ? 'bg-glacier-600 text-white shadow' : 'text-slate-600'}">
+              MEP / Blue
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap pt-1">
+          <span class="text-[11px] font-bold text-slate-500 mr-1">Γρήγορα ποσά:</span>
+          ${quickAmounts.map(a => `
+            <button onclick="updateEurAmount(${a})" class="px-3 py-1.5 rounded-xl font-mono text-xs font-bold border transition ${eurVal === a ? 'bg-glacier-600 text-white border-glacier-600' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'}">
+              €${a}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <label class="flex items-center justify-between text-xs font-extrabold text-slate-700 mb-1.5">
+              <span>🇪🇺 Ευρώ (EUR)</span>
+              <span class="font-mono text-[11px] text-slate-400">€</span>
+            </label>
+            <input id="inp-eur" type="number" step="any" min="0" value="${eurVal}" oninput="onCurrencyInput('eur', this.value)" class="w-full bg-white rounded-xl border border-slate-300 px-3 py-2.5 text-lg font-mono font-extrabold text-slate-900 focus:outline-none focus:border-glacier-500" />
+          </div>
+
+          <div class="bg-sky-50/60 border border-sky-200 rounded-2xl p-3.5">
+            <label class="flex items-center justify-between text-xs font-extrabold text-sky-900 mb-1.5">
+              <span>🇦🇷 Πέσο Αργεντινής</span>
+              <span class="font-mono text-[11px] text-sky-700">${r.argMode==='blue' ? 'MEP/Blue' : 'Official'}</span>
+            </label>
+            <input id="inp-ars" type="number" step="any" min="0" value="${arsVal}" oninput="onCurrencyInput('ars', this.value)" class="w-full bg-white rounded-xl border border-sky-300 px-3 py-2.5 text-lg font-mono font-extrabold text-sky-950 focus:outline-none focus:border-sky-500" />
+          </div>
+
+          <div class="bg-terracotta-50/60 border border-terracotta-100 rounded-2xl p-3.5">
+            <label class="flex items-center justify-between text-xs font-extrabold text-terracotta-700 mb-1.5">
+              <span>🇨🇱 Πέσο Χιλής (CLP)</span>
+              <span class="font-mono text-[11px] text-terracotta-600">CLP</span>
+            </label>
+            <input id="inp-clp" type="number" step="any" min="0" value="${clpVal}" oninput="onCurrencyInput('clp', this.value)" class="w-full bg-white rounded-xl border border-orange-200 px-3 py-2.5 text-lg font-mono font-extrabold text-slate-900 focus:outline-none focus:border-terracotta-500" />
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-slate-900">Επεξεργασία Ημερήσιας Ισοτιμίας (1€ =)</h3>
+          <button onclick="resetRates()" class="text-[11px] font-semibold text-slate-500 hover:text-glacier-700 underline">Επαναφορά Δεκ '26</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">ARS Επίσημη (1€ =)</label>
+            <input type="number" step="any" value="${r.arsOfficial}" onchange="updateRate('arsOfficial', this.value)" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono font-bold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">ARS MEP / Blue (1€ =)</label>
+            <input type="number" step="any" value="${r.arsBlue}" onchange="updateRate('arsBlue', this.value)" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono font-bold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">CLP Χιλής (1€ =)</label>
+            <input type="number" step="any" value="${r.clp}" onchange="updateRate('clp', this.value)" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono font-bold" />
+          </div>
+        </div>
+
+        <div class="mt-2 pt-3 border-t border-slate-100">
+          <div class="text-xs font-extrabold text-slate-700 mb-2">Πίνακας Γρήγορης Αναφοράς</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="text-[11px] text-slate-500 uppercase bg-slate-50">
+                <tr>
+                  <th class="px-3 py-2 rounded-l-lg">Ευρώ (€)</th>
+                  <th class="px-3 py-2">Αργεντινή (ARS ${r.argMode==='blue'?'Blue':'Off.'})</th>
+                  <th class="px-3 py-2 rounded-r-lg">Χιλή (CLP)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono font-bold">
+                ${[5, 10, 20, 50, 100].map(amt => `
+                  <tr>
+                    <td class="px-3 py-2 text-slate-900">€${amt}</td>
+                    <td class="px-3 py-2 text-sky-700">$${(amt * activeArsRate).toLocaleString('el-GR')} ARS</td>
+                    <td class="px-3 py-2 text-terracotta-600">$${(amt * r.clp).toLocaleString('el-GR')} CLP</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-950 space-y-1.5">
+        <div class="font-extrabold flex items-center gap-1.5">💡 Χρήσιμη Συμβουλή Πληρωμών</div>
+        <p>• <strong>Αργεντινή:</strong> Οι ξένες κάρτες (Visa/Mastercard, π.χ. Revolut) χρεώνουν αυτόματα κοντά στην ισοτιμία <strong>MEP</strong>. Έχετε μαζί σας και μετρητά ARS (ή καθαρά χαρτονομίσματα των 50€/100€) για μικρά καταστήματα, φιλοδωρήματα & εκπτώσεις μετρητών στο El Chaltén.</p>
+        <p>• <strong>Χιλή:</strong> Οι κάρτες γίνονται δεκτές σχεδόν παντού. Τα φιλοδωρήματα (propina 10%) συνήθως προτείνονται αυτόματα στον λογαριασμό.</p>
+      </div>
+    </div>
+  `;
+}
+
+function setArgMode(mode) {
+  state.rates.argMode = mode;
+  saveState(STORAGE_KEYS.RATES, state.rates);
+  renderMain();
+}
+
+function updateEurAmount(val) {
+  state.rates.eurAmount = val;
+  saveState(STORAGE_KEYS.RATES, state.rates);
+  renderMain();
+}
+
+function onCurrencyInput(source, rawVal) {
+  const val = parseFloat(rawVal);
+  if (isNaN(val) || val < 0) return;
+  const r = state.rates;
+  const activeArsRate = r.argMode === 'blue' ? r.arsBlue : r.arsOfficial;
+
+  let eur = val;
+  if (source === 'ars') eur = val / activeArsRate;
+  if (source === 'clp') eur = val / r.clp;
+
+  r.eurAmount = Number(eur.toFixed(2));
+  saveState(STORAGE_KEYS.RATES, r);
+
+  if (source !== 'eur') document.getElementById('inp-eur').value = r.eurAmount;
+  if (source !== 'ars') document.getElementById('inp-ars').value = Math.round(eur * activeArsRate);
+  if (source !== 'clp') document.getElementById('inp-clp').value = Math.round(eur * r.clp);
+}
+
+function updateRate(field, val) {
+  const num = parseFloat(val);
+  if (num > 0) {
+    state.rates[field] = num;
+    saveState(STORAGE_KEYS.RATES, state.rates);
+    renderMain();
+    showToast('Η ισοτιμία ενημερώθηκε!');
+  }
+}
+
+function resetRates() {
+  state.rates = JSON.parse(JSON.stringify(DEFAULT_RATES));
+  saveState(STORAGE_KEYS.RATES, state.rates);
+  renderMain();
+  showToast('Επαναφορά προεπιλεγμένων ισοτιμιών');
+}
+
+function renderSafety() {
+  return `
+    <div class="space-y-4 animate-in">
+      <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center gap-2 text-rose-800 font-extrabold text-sm">
+          <span>🚨</span> Κρίσιμες Προειδοποιήσεις Ταξιδιού
+        </div>
+        <div class="space-y-2 text-xs text-rose-950 leading-relaxed">
+          <div class="bg-white/80 rounded-xl p-3 border border-rose-100">
+            <strong>🍎 Αυστηρός Έλεγχος Συνόρων SAG Χιλής (27 Δεκ):</strong> Στο λεωφορείο El Calafate → Puerto Natales απαγορεύεται αυστηρά να έχετε φρέσκα φρούτα, λαχανικά, μέλι, γαλακτοκομικά, κρέας ή ξύλο. Τα σκυλιά ελέγχουν όλες τις αποσκευές και τα πρόστιμα ξεπερνούν τα 200$!
+          </div>
+          <div class="bg-white/80 rounded-xl p-3 border border-rose-100">
+            <strong>📵 Offline Χάρτες Υποχρεωτικοί:</strong> Δεν υπάρχει σήμα κινητής στα μονοπάτια του El Chaltén και σε μεγάλο μέρος του Torres del Paine. Κατεβάστε <em>Organic Maps / Maps.me</em> και Google Maps offline πριν φύγετε από το Μπουένος Άιρες.
+          </div>
+          <div class="bg-white/80 rounded-xl p-3 border border-rose-100">
+            <strong>💨 Ισχυροί Άνεμοι Παταγονίας (80–100+ km/h):</strong> Στο Torres del Paine κρατάτε ΠΑΝΤΑ τις πόρτες του αυτοκινήτου με τα δύο χέρια. Οι ασφάλειες ενοικίασης δεν καλύπτουν ζημιά πόρτας από τον άνεμο.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${SAFETY_DATA.map(group => `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-extrabold">${escapeHtml(group.region)}</h3>
+              <span class="text-[10px] font-mono font-bold bg-white/15 px-2 py-0.5 rounded-full">${escapeHtml(group.badge)}</span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${group.contacts.map(c => {
+                const disp = c.display || c.phone;
+                return `
+                  <div class="p-3.5 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(c.name)}</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(c.desc)}</div>
+                      <div class="font-mono text-xs font-extrabold text-glacier-700 mt-1">${escapeHtml(disp)}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button onclick="copyText('${escapeHtml(disp)}')" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Αντιγραφή">
+                        ${ICONS.copy}
+                      </button>
+                      <a href="tel:${escapeHtml(c.phone)}" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                        ${ICONS.phone} Κλήση
+                      </a>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function wmoToGreek(code) {
+  if (code === 0) return '☀️ Αίθριος';
+  if (code <= 3) return '⛅ Νεφώσεις';
+  if (code <= 48) return '🌫️ Ομίχλη';
+  if (code <= 67) return '🌧️ Βροχή';
+  if (code <= 77) return '❄️ Χιόνι';
+  if (code <= 82) return '🌦️ Μπόρες';
+  return '⛈️ Καταιγίδα';
+}
+
+function renderWeather() {
+  return `
+    <div class="space-y-4 animate-in">
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-cyan-900 text-white rounded-2xl p-4 sm:p-5 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-200 bg-white/10 px-2.5 py-1 rounded-full">Καιρός &amp; Προτεινόμενο Ντύσιμο</span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-2">Ζωντανές Συνθήκες &amp; Οδηγός Ρούχων</h2>
+            <p class="text-xs text-slate-300 mt-0.5">Πατήστε για λήψη πραγματικών μετεωρολογικών δεδομένων (Open-Meteo API)</p>
+          </div>
+          <button onclick="fetchAllLiveWeather()" id="btn-fetch-weather" class="inline-flex items-center gap-1.5 bg-glacier-500 hover:bg-glacier-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow transition">
+            ${ICONS.refresh} Λήψη Live Καιρού
+          </button>
+        </div>
+
+        <div id="live-weather-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-4">
+          ${WEATHER_CITIES.map(c => {
+            const w = state.weatherLive[c.id];
+            return `
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-xs font-extrabold truncate">${c.name}</span>
+                  <span class="text-[10px] text-cyan-200 font-mono">${c.dates}</span>
+                </div>
+                ${w ? `
+                  <div class="mt-2 flex items-baseline justify-between">
+                    <span class="text-lg font-extrabold font-mono">${Math.round(w.temp)}°C</span>
+                    <span class="text-[11px]">${wmoToGreek(w.code)}</span>
+                  </div>
+                  <div class="text-[10px] text-slate-300 mt-1 font-mono">
+                    💨 ${Math.round(w.wind)} km/h • Max ${Math.round(w.tMax)}° / Min ${Math.round(w.tMin)}°
+                  </div>
+                ` : `
+                  <div class="mt-2 text-[11px] text-slate-300">Πατήστε "Λήψη Live Καιρού" για ανανέωση</div>
+                `}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-sm font-extrabold text-slate-900 px-1">Ανά Ημέρα: Πρόβλεψη &amp; Προτεινόμενο Ντύσιμο (19 Δεκ – 2 Ιαν)</h3>
+        ${DAILY_WEATHER_PLAN.map(d => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">${d.icon}</span>
+                <span class="font-mono text-xs font-extrabold bg-slate-900 text-white px-2.5 py-1 rounded-lg">${d.date}</span>
+                <span class="text-sm font-extrabold text-slate-900">${escapeHtml(d.city)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-mono font-bold">
+                <span class="bg-sky-50 text-sky-800 border border-sky-200 px-2 py-0.5 rounded-lg">🌡️ ${d.temp}</span>
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-lg">💨 ${d.wind}</span>
+                <span class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-lg">☀️ UV: ${d.uv}</span>
+              </div>
+            </div>
+            <div class="text-xs font-semibold text-glacier-700 mt-2">Δραστηριότητα: ${escapeHtml(d.activity)}</div>
+            <div class="mt-2 bg-slate-50 border border-slate-100 rounded-xl p-2.5 text-xs text-slate-700 leading-relaxed">
+              <strong class="text-slate-900">👕 Προτεινόμενο Ντύσιμο:</strong> ${escapeHtml(d.outfit)}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+async function fetchAllLiveWeather() {
+  const btn = document.getElementById('btn-fetch-weather');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = `${ICONS.refresh} Φόρτωση...`;
+  }
+  try {
+    await Promise.all(WEATHER_CITIES.map(async c => {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Network error');
+      const data = await res.json();
+      state.weatherLive[c.id] = {
+        temp: data.current?.temperature_2m ?? 0,
+        wind: data.current?.wind_speed_10m ?? 0,
+        code: data.current?.weather_code ?? 0,
+        tMax: data.daily?.temperature_2m_max?.[0] ?? 0,
+        tMin: data.daily?.temperature_2m_min?.[0] ?? 0
+      };
+    }));
+    showToast('Ο ζωντανός καιρός ενημερώθηκε!');
+  } catch (err) {
+    showToast('Αδυναμία σύνδεσης (Offline mode)');
+  } finally {
+    renderMain();
+  }
+}
+
+function renderHiking() {
+  const diffStyles = {
+    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    amber: 'bg-amber-50 text-amber-800 border-amber-200',
+    orange: 'bg-orange-50 text-orange-800 border-orange-200',
+    rose: 'bg-rose-50 text-rose-700 border-rose-200'
+  };
+
+  return `
+    <div class="space-y-5 animate-in">
+      <div class="bg-gradient-to-br from-slate-900 to-emerald-950 text-white rounded-2xl p-4 sm:p-5 shadow-md">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200 bg-white/10 px-2.5 py-1 rounded-full">Οδηγός Βουνού &amp; Παγετώνα</span>
+        <h2 class="text-lg sm:text-xl font-extrabold mt-2">Πεζοπορίες, Big Ice &amp; Οδήγηση στο Torres del Paine</h2>
+        <p class="text-xs text-slate-300 mt-0.5">Αποστάσεις, υψομετρικές διαφορές, εξοπλισμός και τοπικά μυστικά επιβίωσης.</p>
+      </div>
+
+      ${HIKING_GUIDES.map(sec => `
+        <section class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(sec.region)}</h3>
+            <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">${escapeHtml(sec.badge)}</span>
+          </div>
+
+          ${sec.carAlert ? `
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-2 shadow-sm">
+              <div class="flex items-center gap-2 text-amber-900 font-extrabold text-sm">
+                ${ICONS.car} <span>${escapeHtml(sec.carAlert.title)}</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-amber-950 leading-relaxed">
+                ${sec.carAlert.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-1 gap-3">
+            ${sec.hikes.map(h => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(h.name)}</h4>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${diffStyles[h.diffColor] || diffStyles.amber}">
+                    ${escapeHtml(h.difficulty)}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+                  <div>
+                    <div class="text-[10px] text-slate-500 font-semibold uppercase">Απόσταση</div>
+                    <div class="text-xs font-extrabold font-mono text-slate-900 mt-0.5">${escapeHtml(h.distance)}</div>
+                  </div>
+                  <div class="border-x border-slate-200 px-1">
+                    <div class="text-[10px] text-slate-500 font-semibold uppercase">Υψομετρική</div>
+                    <div class="text-xs font-extrabold font-mono text-slate-900 mt-0.5">${escapeHtml(h.elevation)}</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-slate-500 font-semibold uppercase">Διάρκεια</div>
+                    <div class="text-xs font-extrabold font-mono text-slate-900 mt-0.5">${escapeHtml(h.duration)}</div>
+                  </div>
+                </div>
+
+                <div class="text-xs text-slate-700 leading-relaxed bg-glacier-50/50 border border-glacier-100 rounded-xl p-3">
+                  <strong class="text-glacier-900">🧭 Insider Tips:</strong> ${escapeHtml(h.tips)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderFood() {
+  const cities = ['Όλες', ...new Set(FOOD_DIRECTORY.map(f => f.city))];
+  const q = state.foodSearch.trim().toLowerCase();
+
+  const filtered = FOOD_DIRECTORY.filter(item => {
+    const matchCity = state.foodCityFilter === 'Όλες' || item.city === state.foodCityFilter;
+    const matchCat = state.foodCatFilter === 'all' || item.category === state.foodCatFilter;
+    const matchQ = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.specialty.toLowerCase().includes(q) || item.city.toLowerCase().includes(q);
+    return matchCity && matchCat && matchQ;
+  });
+
+  return `
+    <div class="space-y-4 animate-in">
+      <div class="bg-gradient-to-br from-slate-900 to-terracotta-700 text-white rounded-2xl p-4 sm:p-5 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-orange-100 bg-white/10 px-2.5 py-1 rounded-full">Γαστρονομικός Οδηγός &amp; Χάρτες</span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-2">Φαγητό, Ποτό &amp; Πλοήγηση</h2>
+            <p class="text-xs text-orange-100/90 mt-0.5">Asado, Cordero Patagónico, Centolla, Craft Beer &amp; Pisco Sour με άμεσο άνοιγμα στο Google Maps.</p>
+          </div>
+          <button onclick="requestGpsForFood()" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-2 rounded-xl border border-white/20 transition">
+            ${ICONS.pin} ${state.userCoords ? 'GPS Ενεργό ✓' : 'Εντοπισμός GPS'}
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2.5">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="search" value="${escapeHtml(state.foodSearch)}" oninput="setFoodSearch(this.value)" placeholder="Αναζήτηση (π.χ. Asado, Centolla, Pisco, Don Julio)..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:border-glacier-500" />
+          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl shrink-0">
+            <button onclick="setFoodCat('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${state.foodCatFilter==='all' ? 'bg-slate-900 text-white' : 'text-slate-600'}">Όλα</button>
+            <button onclick="setFoodCat('food')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${state.foodCatFilter==='food' ? 'bg-terracotta-600 text-white' : 'text-slate-600'}">🍽️ Φαγητό</button>
+            <button onclick="setFoodCat('drink')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${state.foodCatFilter==='drink' ? 'bg-glacier-600 text-white' : 'text-slate-600'}">🍷 Ποτό</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          ${cities.map(c => `
+            <button onclick="setFoodCity('${escapeHtml(c)}')" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${
+              state.foodCityFilter === c ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+            }">${escapeHtml(c)}</button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        ${filtered.length === 0 ? `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+            Δεν βρέθηκαν προτάσεις με αυτά τα κριτήρια.
+          </div>
+        ` : filtered.map(item => {
+          const mapsUrl = state.userCoords
+            ? `https://www.google.com/maps/dir/?api=1&origin=${state.userCoords.lat},${state.userCoords.lon}&destination=${encodeURIComponent(item.query)}`
+            : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query)}`;
+          const distText = state.userCoords
+            ? `${haversineKm(state.userCoords.lat, state.userCoords.lon, item.lat, item.lon)} km από εσάς`
+            : 'Κέντρο πόλης';
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-3 hover:shadow-md transition">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-full ${item.category==='food' ? 'bg-terracotta-50 text-terracotta-700' : 'bg-glacier-50 text-glacier-700'}">
+                        ${item.category==='food' ? '🍽️ Φαγητό' : '🍷 Ποτό / Bar'}
+                      </span>
+                      <span class="text-[11px] font-bold text-slate-500">📍 ${escapeHtml(item.city)}</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-1.5">${escapeHtml(item.name)}</h3>
+                  </div>
+
+                  <div class="text-right shrink-0">
+                    <div class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 text-amber-800 px-2 py-0.5 rounded-lg text-xs font-extrabold font-mono">
+                      ${item.rating} ★
+                    </div>
+                    <div class="text-xs font-mono font-bold text-slate-500 mt-1">${escapeHtml(item.price)}</div>
+                  </div>
+                </div>
+
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHtml(item.desc)}</p>
+
+                <div class="mt-2.5 text-[11px] bg-slate-50 border border-slate-100 rounded-xl px-2.5 py-1.5 text-slate-700">
+                  <strong>Must-try:</strong> ${escapeHtml(item.specialty)}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <span class="text-[11px] font-mono text-slate-500">${distText}</span>
+                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-glacier-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-sm">
+                  ${ICONS.pin} Άνοιγμα στους Χάρτες ${ICONS.external}
+                </a>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function setFoodCity(city) { state.foodCityFilter = city; renderMain(); }
+function setFoodCat(cat) { state.foodCatFilter = cat; renderMain(); }
+function setFoodSearch(val) { state.foodSearch = val; renderMain(); }
+
+function requestGpsForFood() {
+  if (!navigator.geolocation) {
+    showToast('Το GPS δεν υποστηρίζεται από τον browser');
+    return;
+  }
+  showToast('Αναζήτηση τοποθεσίας GPS...');
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      state.userCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      renderMain();
+      showToast('Οι αποστάσεις υπολογίστηκαν από το GPS σας!');
+    },
+    () => {
+      showToast('Δεν δόθηκε άδεια τοποθεσίας');
+    },
+    { enableHighAccuracy: true, timeout: 8000 }
+  );
+}
+
+function renderMain() {
+  const container = document.getElementById('app-content');
+  switch (state.activeTab) {
+    case 'schedule': container.innerHTML = renderSchedule(); break;
+    case 'packing':  container.innerHTML = renderPacking(); break;
+    case 'currency': container.innerHTML = renderCurrency(); break;
+    case 'safety':   container.innerHTML = renderSafety(); break;
+    case 'weather':  container.innerHTML = renderWeather(); break;
+    case 'hiking':   container.innerHTML = renderHiking(); break;
+    case 'food':     container.innerHTML = renderFood(); break;
+    default:         container.innerHTML = renderSchedule();
+  }
+}
+
+renderNavigation();
+renderMain();
+</script>
+</body>
+</html>
